@@ -1,21 +1,18 @@
-const u = (t, r, e) => ({
-  saveData: t,
-  refresh: e,
-  getData() {
-    if (r.current)
-      return r.current.getData();
-  },
-  setData(n) {
-    if (r.current)
-      return r.current.setData(n);
-    throw new Error("formRef.current is null");
-  },
-  isValid() {
-    if (r.current)
-      return r.current.isValid();
-    throw new Error("formRef.current is null");
-  }
+//#region src/palmyra/form/formUtil.ts
+var e = (e, t, n) => ({
+	saveData: e,
+	refresh: n,
+	getData() {
+		if (t.current) return t.current.getData();
+	},
+	setData(e) {
+		if (t.current) return t.current.setData(e);
+		throw Error("formRef.current is null");
+	},
+	isValid() {
+		if (t.current) return t.current.isValid();
+		throw Error("formRef.current is null");
+	}
 });
-export {
-  u as getSaveFormHandle
-};
+//#endregion
+export { e as getSaveFormHandle };

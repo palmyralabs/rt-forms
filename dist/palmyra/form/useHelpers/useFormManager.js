@@ -1,72 +1,73 @@
-import { useRef as f } from "react";
-import { useValidityTracker as M } from "./useValidityTracker.js";
-const A = (o) => {
-  const s = f(o.formData || {}), l = f({}), u = o.onValidChange || ((t) => {
-    console.log(t);
-  }), i = f({}), { isValid: v, setValidity: g } = M((t) => {
-    u(t);
-  }, 200), D = () => ({ ...s.current, ...l.current }), y = () => s.current, G = () => {
-    const t = D(), r = i.current;
-    for (const n in r)
-      r[n].setData(t);
-  }, V = (t) => {
-    const r = i.current;
-    for (const n in r)
-      r[n].setData(t);
-    s.current = t;
-  }, p = (t) => i.current[t], m = (t) => {
-    const r = i.current, n = R(t);
-    return r[t.name] = n, n;
-  }, R = (t) => {
-    const r = f({}), n = M((e) => {
-      g(d(), e);
-    }), d = () => t.name;
-    return {
-      setData: (e) => {
-        s.current = e, k(r.current, e);
-      },
-      getName: d,
-      getFieldGroupData: () => {
-        var e = {};
-        const a = r.current;
-        return Object.keys(a).every((c) => {
-          const F = a[c].field;
-          return F.valueWriter(e, F.getValue()), !0;
-        }), e;
-      },
-      registerFieldManager: (e, a) => {
-        r.current[a.attribute] = { field: e, options: a };
-        const c = e.isValid();
-        g(a.attribute, c);
-      },
-      hasField: (e) => r.current[e] != null,
-      getFieldRawData: (e) => {
-        var a = e(l.current);
-        return a ?? e(s.current);
-      },
-      setFieldData: (e, a) => {
-        const c = r.current[e]?.field;
-        c && c.valueWriter(l.current, a);
-      },
-      setFieldValidity: n.setValidity,
-      isValid: n.isValid
-    };
-  };
-  return {
-    getData: D,
-    getPropsData: y,
-    isValid: v,
-    reset: G,
-    setData: V,
-    registerFieldGroupManager: m,
-    getFieldGroupManager: p
-  };
-}, k = (o, s) => {
-  Object.keys(o).every((l) => {
-    const u = o[l].field, i = u.valueAccessor;
-    return u.setValue(i(s), !1, !1, !0), !0;
-  });
+import { useValidityTracker as e } from "./useValidityTracker.js";
+import { useRef as t } from "react";
+//#region src/palmyra/form/useHelpers/useFormManager.ts
+var n = (n) => {
+	let i = t(n.formData || {}), a = t({}), o = n.onValidChange || ((e) => {
+		console.log(e);
+	}), s = t({}), { isValid: c, setValidity: l } = e((e) => {
+		o(e);
+	}, 200), u = () => ({
+		...i.current,
+		...a.current
+	}), d = () => i.current, f = () => {
+		let e = u(), t = s.current;
+		for (let n in t) t[n].setData(e);
+	}, p = (e) => {
+		let t = s.current;
+		for (let n in t) t[n].setData(e);
+		i.current = e;
+	}, m = (e) => s.current[e], h = (e) => {
+		let t = s.current, n = g(e);
+		return t[e.name] = n, n;
+	}, g = (n) => {
+		let o = t({}), s = e((e) => {
+			l(c(), e);
+		}), c = () => n.name;
+		return {
+			setData: (e) => {
+				i.current = e, r(o.current, e);
+			},
+			getName: c,
+			getFieldGroupData: () => {
+				var e = {};
+				let t = o.current;
+				return Object.keys(t).every((n) => {
+					let r = t[n].field;
+					return r.valueWriter(e, r.getValue()), !0;
+				}), e;
+			},
+			registerFieldManager: (e, t) => {
+				o.current[t.attribute] = {
+					field: e,
+					options: t
+				};
+				let n = e.isValid();
+				l(t.attribute, n);
+			},
+			hasField: (e) => o.current[e] != null,
+			getFieldRawData: (e) => e(a.current) ?? e(i.current),
+			setFieldData: (e, t) => {
+				let n = o.current[e]?.field;
+				n && n.valueWriter(a.current, t);
+			},
+			setFieldValidity: s.setValidity,
+			isValid: s.isValid
+		};
+	};
+	return {
+		getData: u,
+		getPropsData: d,
+		isValid: c,
+		reset: f,
+		setData: p,
+		registerFieldGroupManager: h,
+		getFieldGroupManager: m
+	};
+}, r = (e, t) => {
+	Object.keys(e).every((n) => {
+		let r = e[n].field, i = r.valueAccessor;
+		return r.setValue(i(t), !1, !1, !0), !0;
+	});
 };
-export {
-  A as useFormManager
-};
+//#endregion
+export { n as useFormManager };

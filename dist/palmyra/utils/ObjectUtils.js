@@ -1,20 +1,16 @@
-function c(n) {
-  return n && typeof n == "object" && !Array.isArray(n);
+//#region src/palmyra/utils/ObjectUtils.ts
+function e(e) {
+	return e && typeof e == "object" && !Array.isArray(e);
 }
-function f(n, ...i) {
-  if (!i.length) return n;
-  const r = i.shift();
-  if (c(n) && c(r))
-    for (const e in r)
-      c(r[e]) ? (n[e] || Object.assign(n, { [e]: {} }), f(n[e], r[e])) : Object.assign(n, { [e]: r[e] });
-  return f(n, ...i);
+function t(n, ...r) {
+	if (!r.length) return n;
+	let i = r.shift();
+	if (e(n) && e(i)) for (let r in i) e(i[r]) ? (n[r] || Object.assign(n, { [r]: {} }), t(n[r], i[r])) : Object.assign(n, { [r]: i[r] });
+	return t(n, ...r);
 }
-const o = (n) => {
-  var i = {};
-  return f(i, n), i;
+var n = (e) => {
+	var n = {};
+	return t(n, e), n;
 };
-export {
-  o as cloneDeep,
-  c as isObject,
-  f as mergeDeep
-};
+//#endregion
+export { n as cloneDeep, e as isObject, t as mergeDeep };

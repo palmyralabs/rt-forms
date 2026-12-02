@@ -1,52 +1,62 @@
-import { jsx as c, jsxs as l } from "react/jsx-runtime";
-import { C as d, F as r } from "../../chunks/CheckBoxIcon.js";
-const m = (a) => {
-  const n = a.handleSelect, o = a.isHalfSelected, s = a.isSelected, i = { unchecked: r, ...a.icons };
-  return /* @__PURE__ */ c("div", { className: "crud-dropdown-content", children: /* @__PURE__ */ l("div", { className: "crud-checkbox-list", children: [
-    /* @__PURE__ */ l("div", { className: "crud-checkbox", children: [
-      /* @__PURE__ */ c("div", { children: /* @__PURE__ */ c(
-        d,
-        {
-          className: "checkbox-icon",
-          icons: i,
-          onClick: (e) => {
-            n(e), e.stopPropagation();
-          },
-          variant: o ? "some" : s ? "all" : "none"
-        }
-      ) }),
-      /* @__PURE__ */ c("div", { children: /* @__PURE__ */ c("span", { className: "crud-checkbox-label", children: "Create" }) })
-    ] }),
-    /* @__PURE__ */ l("div", { className: "crud-checkbox", children: [
-      /* @__PURE__ */ c("div", { children: /* @__PURE__ */ c(
-        d,
-        {
-          className: "checkbox-icon",
-          icons: i,
-          onClick: (e) => {
-            n(e), e.stopPropagation();
-          },
-          variant: o ? "some" : s ? "all" : "none"
-        }
-      ) }),
-      /* @__PURE__ */ c("div", { children: /* @__PURE__ */ c("span", { className: "crud-checkbox-label", children: "Update" }) })
-    ] }),
-    /* @__PURE__ */ l("div", { className: "crud-checkbox", children: [
-      /* @__PURE__ */ c("div", { children: /* @__PURE__ */ c(
-        d,
-        {
-          className: "checkbox-icon",
-          icons: i,
-          onClick: (e) => {
-            n(e), e.stopPropagation();
-          },
-          variant: o ? "some" : s ? "all" : "none"
-        }
-      ) }),
-      /* @__PURE__ */ c("div", { children: /* @__PURE__ */ c("span", { className: "crud-checkbox-label", children: "Delete" }) })
-    ] })
-  ] }) });
+import { c as e } from "../../chunks/fa.js";
+import { CheckBoxIcon as t } from "./CheckBoxIcon.js";
+import { jsx as n, jsxs as r } from "react/jsx-runtime";
+//#region src/palmyra/menu/AsyncTreeCrudDropDown.tsx
+var i = (i) => {
+	let a = i.handleSelect, o = i.isHalfSelected, s = i.isSelected, c = {
+		unchecked: e,
+		...i.icons
+	};
+	return /* @__PURE__ */ n("div", {
+		className: "crud-dropdown-content",
+		children: /* @__PURE__ */ r("div", {
+			className: "crud-checkbox-list",
+			children: [
+				/* @__PURE__ */ r("div", {
+					className: "crud-checkbox",
+					children: [/* @__PURE__ */ n("div", { children: /* @__PURE__ */ n(t, {
+						className: "checkbox-icon",
+						icons: c,
+						onClick: (e) => {
+							a(e), e.stopPropagation();
+						},
+						variant: o ? "some" : s ? "all" : "none"
+					}) }), /* @__PURE__ */ n("div", { children: /* @__PURE__ */ n("span", {
+						className: "crud-checkbox-label",
+						children: "Create"
+					}) })]
+				}),
+				/* @__PURE__ */ r("div", {
+					className: "crud-checkbox",
+					children: [/* @__PURE__ */ n("div", { children: /* @__PURE__ */ n(t, {
+						className: "checkbox-icon",
+						icons: c,
+						onClick: (e) => {
+							a(e), e.stopPropagation();
+						},
+						variant: o ? "some" : s ? "all" : "none"
+					}) }), /* @__PURE__ */ n("div", { children: /* @__PURE__ */ n("span", {
+						className: "crud-checkbox-label",
+						children: "Update"
+					}) })]
+				}),
+				/* @__PURE__ */ r("div", {
+					className: "crud-checkbox",
+					children: [/* @__PURE__ */ n("div", { children: /* @__PURE__ */ n(t, {
+						className: "checkbox-icon",
+						icons: c,
+						onClick: (e) => {
+							a(e), e.stopPropagation();
+						},
+						variant: o ? "some" : s ? "all" : "none"
+					}) }), /* @__PURE__ */ n("div", { children: /* @__PURE__ */ n("span", {
+						className: "crud-checkbox-label",
+						children: "Delete"
+					}) })]
+				})
+			]
+		})
+	});
 };
-export {
-  m as default
-};
+//#endregion
+export { i as default };

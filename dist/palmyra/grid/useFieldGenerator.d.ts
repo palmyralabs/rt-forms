@@ -4,8 +4,8 @@ interface FieldRequest {
     title?: string;
 }
 declare const useFieldGenrator: () => {
-    getInvalidField: (props: FieldRequest) => import("react/jsx-runtime").JSX.Element;
-    getReactField: (props: FieldRequest, Input: React.FC) => import("react/jsx-runtime").JSX.Element;
+    getInvalidField: (props: FieldRequest) => import('react').JSX.Element;
+    getReactField: (props: FieldRequest, Input: React.FC) => import('react').JSX.Element;
 };
 export { useFieldGenrator };
 export type { FieldRequest };

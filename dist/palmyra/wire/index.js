@@ -1,4 +1,2 @@
-import { useServerQuery as o } from "./ServerQueryManager.js";
-export {
-  o as useServerQuery
-};
+import { r as e } from "../../chunks/palmyra.js";
+export { e as useServerQuery };

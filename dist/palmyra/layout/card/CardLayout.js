@@ -1,31 +1,36 @@
-import { jsx as r, jsxs as m } from "react/jsx-runtime";
 import '../../../assets/CardLayout.css';/* empty css                         */
-import { NoopEmptyChildCard as C, EmptyChildCard as y } from "./EmptyChildCard.js";
-const g = (t) => {
-  const { children: a, dataList: i, Child: n } = t;
-  if (!i) {
-    const d = t.Loading || C;
-    return /* @__PURE__ */ r(d, {});
-  }
-  const l = t.childProps || {}, o = t.childKeyProvider || ((d, e) => e), h = t.preProcess || ((d, e) => d), s = t.EmptyChild || y;
-  return /* @__PURE__ */ r("div", { children: i.length == 0 ? /* @__PURE__ */ r(s, {}) : /* @__PURE__ */ m("div", { className: "card-container", children: [
-    t.title && /* @__PURE__ */ r("div", { className: "card-header", children: t.title }),
-    a,
-    /* @__PURE__ */ r("div", { className: "card-wrapper", children: i.map((d, e) => {
-      const c = h(d, e);
-      return /* @__PURE__ */ r(
-        n,
-        {
-          ...l,
-          data: c,
-          index: e,
-          elementCount: i.length
-        },
-        o(c, e)
-      );
-    }) })
-  ] }) });
+import { EmptyChildCard as e, NoopEmptyChildCard as t } from "./EmptyChildCard.js";
+import { jsx as n, jsxs as r } from "react/jsx-runtime";
+//#region src/palmyra/layout/card/CardLayout.tsx
+var i = (i) => {
+	let { children: a, dataList: o, Child: s } = i;
+	if (!o) {
+		let e = i.Loading || t;
+		return /* @__PURE__ */ n(e, {});
+	}
+	let c = i.childProps || {}, l = i.childKeyProvider || ((e, t) => t), u = i.preProcess || ((e, t) => e), d = i.EmptyChild || e;
+	return /* @__PURE__ */ n("div", { children: o.length == 0 ? /* @__PURE__ */ n(d, {}) : /* @__PURE__ */ r("div", {
+		className: "card-container",
+		children: [
+			i.title && /* @__PURE__ */ n("div", {
+				className: "card-header",
+				children: i.title
+			}),
+			a,
+			/* @__PURE__ */ n("div", {
+				className: "card-wrapper",
+				children: o.map((e, t) => {
+					let r = u(e, t);
+					return /* @__PURE__ */ n(s, {
+						...c,
+						data: r,
+						index: t,
+						elementCount: o.length
+					}, l(r, t));
+				})
+			})
+		]
+	}) });
 };
-export {
-  g as CardLayout
-};
+//#endregion
+export { i as CardLayout };

@@ -1,6 +1,3 @@
-import { ServerCardLayout as a } from "./ServerCardLayout.js";
+import { n as e } from "../../../chunks/palmyra.js";
 import { CardLayout as t } from "./CardLayout.js";
-export {
-  t as CardLayout,
-  a as ServerCardLayout
-};
+export { t as CardLayout, e as ServerCardLayout };

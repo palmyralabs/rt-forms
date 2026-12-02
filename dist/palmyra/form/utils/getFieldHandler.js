@@ -1,35 +1,50 @@
-const a = (s) => {
-  const { getError: i, getValue: l, setValue: o, setMutateOptions: t, setError: u } = s;
-  return {
-    isValid() {
-      return !i().status;
-    },
-    setValue: o,
-    getValue: l,
-    clear() {
-      o("");
-    },
-    refreshError() {
-      s.refreshError();
-    },
-    setError: u,
-    setVisible(e) {
-      t((r) => ({ ...r, visible: e }));
-    },
-    setRequired(e) {
-      t((r) => ({ ...r, required: e }));
-    },
-    setReadOnly(e) {
-      t((r) => ({ ...r, readOnly: e }));
-    },
-    setDisabled(e) {
-      t((r) => ({ ...r, disabled: e }));
-    },
-    setAttribute(e) {
-      t((r) => ({ ...r, ...e }));
-    }
-  };
+//#region src/palmyra/form/utils/getFieldHandler.ts
+var e = (e) => {
+	let { getError: t, getValue: n, setValue: r, setMutateOptions: i, setError: a } = e;
+	return {
+		isValid() {
+			return !t().status;
+		},
+		setValue: r,
+		getValue: n,
+		clear() {
+			r("");
+		},
+		refreshError() {
+			e.refreshError();
+		},
+		setError: a,
+		setVisible(e) {
+			i((t) => ({
+				...t,
+				visible: e
+			}));
+		},
+		setRequired(e) {
+			i((t) => ({
+				...t,
+				required: e
+			}));
+		},
+		setReadOnly(e) {
+			i((t) => ({
+				...t,
+				readOnly: e
+			}));
+		},
+		setDisabled(e) {
+			i((t) => ({
+				...t,
+				disabled: e
+			}));
+		},
+		setAttribute(e) {
+			i((t) => ({
+				...t,
+				...e
+			}));
+		}
+	};
 };
-export {
-  a as getFieldHandler
-};
+//#endregion
+export { e as getFieldHandler };

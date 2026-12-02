@@ -1,13 +1,11 @@
-import { getValueByKey as r } from "@palmyralabs/ts-utils";
-class a {
-  getFieldData = (t, e) => r(e.attribute, t);
-  getRawdata = (t, e) => r(e.attribute, t);
-  format = (t) => t;
-  parse = (t) => t;
-  convert = (t) => t;
-  getDefaultValue = (t) => t || "";
-}
-const u = new a();
-export {
-  u as noopConverter
-};
+import { getValueByKey as e } from "@palmyralabs/ts-utils";
+var t = new class {
+	getFieldData = (t, n) => e(n.attribute, t);
+	getRawdata = (t, n) => e(n.attribute, t);
+	format = (e) => e;
+	parse = (e) => e;
+	convert = (e) => e;
+	getDefaultValue = (e) => e || "";
+}();
+//#endregion
+export { t as noopConverter };

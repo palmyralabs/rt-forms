@@ -1,43 +1,47 @@
-import { useContext as R, useRef as x } from "react";
-import { getHandlers as K } from "./utils.js";
-import { StoreFactoryContext as Q } from "../formContext.js";
-const O = (e) => {
-  const d = e.storeFactory || R(Q), t = e.formRef || x(null), y = e.idKey || "id", P = e.mode != "save" ? "put" : "save", m = e.endPointOptions || {}, { onSaveFailure: D, onSaveSuccess: S, preSave: g } = K(e), l = (r, n) => typeof r == "string" ? r + "/{" + n + "}" : r, v = () => {
-    const r = e.id, n = y;
-    var u = l(e.endPoint, n);
-    const a = d.getFormStore({}, u, n);
-    var f = {
-      endPointVars: {
-        ...m,
-        [n]: r
-      },
-      errorHandler: e.onQueryFailure
-    };
-    return a.get(f).then((s) => {
-      const c = e.onQueryData, i = c ? c(s) : s;
-      return t.current && t.current.setData(i), Promise.resolve(i);
-    });
-  }, F = () => t.current ? t.current.getData() : {}, h = (r) => {
-    t.current && t.current.setData(r);
-  };
-  return { getData: F, saveData: (r) => {
-    if (r || t && t.current) {
-      const a = e.idKey || "id";
-      var n = l(e.endPoint, a);
-      const f = d.getFormStore({}, n, a), s = e.id, c = r || t.current.getData(), i = g(c);
-      var u = {
-        endPointVars: {
-          ...m,
-          [a]: s
-        }
-      };
-      return f[P](i, u).then((o) => (e.refreshOnSaveResponse != !1 && h(o), S(o), Promise.resolve(o))).catch((o) => (D(o), Promise.reject(o)));
-    } else
-      return Promise.reject("invalid data");
-  }, fetchData: v, formRef: t, refresh: () => {
-    v();
-  } };
+import { StoreFactoryContext as e } from "../formContext.js";
+import { getHandlers as t } from "./utils.js";
+import { useContext as n, useRef as r } from "react";
+//#region src/palmyra/form/useHelpers/usePalmyraEditForm.tsx
+var i = (i) => {
+	let a = i.storeFactory || n(e), o = i.formRef || r(null), s = i.idKey || "id", c = i.mode == "save" ? "save" : "put", l = i.endPointOptions || {}, { onSaveFailure: u, onSaveSuccess: d, preSave: f } = t(i), p = (e, t) => typeof e == "string" ? e + "/{" + t + "}" : e, m = () => {
+		let e = i.id, t = s;
+		var n = p(i.endPoint, t);
+		let r = a.getFormStore({}, n, t);
+		var c = {
+			endPointVars: {
+				...l,
+				[t]: e
+			},
+			errorHandler: i.onQueryFailure
+		};
+		return r.get(c).then((e) => {
+			let t = i.onQueryData, n = t ? t(e) : e;
+			return o.current && o.current.setData(n), Promise.resolve(n);
+		});
+	}, h = () => o.current ? o.current.getData() : {}, g = (e) => {
+		o.current && o.current.setData(e);
+	};
+	return {
+		getData: h,
+		saveData: (e) => {
+			if (e || o && o.current) {
+				let r = i.idKey || "id";
+				var t = p(i.endPoint, r);
+				let s = a.getFormStore({}, t, r), m = i.id, h = e || o.current.getData(), _ = f(h);
+				var n = { endPointVars: {
+					...l,
+					[r]: m
+				} };
+				return s[c](_, n).then((e) => (i.refreshOnSaveResponse != 0 && g(e), d(e), Promise.resolve(e))).catch((e) => (u(e), Promise.reject(e)));
+			}
+			return Promise.reject("invalid data");
+		},
+		fetchData: m,
+		formRef: o,
+		refresh: () => {
+			m();
+		}
+	};
 };
-export {
-  O as usePalmyraEditForm
-};
+//#endregion
+export { i as usePalmyraEditForm };

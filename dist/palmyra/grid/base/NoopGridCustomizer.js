@@ -1,14 +1,14 @@
-const n = {
-  formatCell: function(r, o) {
-    return o;
-  },
-  formatHeader: function(r, o) {
-    return o;
-  },
-  formatFooter: function(r, o) {
-    return o;
-  }
+//#region src/palmyra/grid/base/NoopGridCustomizer.ts
+var e = {
+	formatCell: function(e, t) {
+		return t;
+	},
+	formatHeader: function(e, t) {
+		return t;
+	},
+	formatFooter: function(e, t) {
+		return t;
+	}
 };
-export {
-  n as NoopGridCustomizer
-};
+//#endregion
+export { e as NoopGridCustomizer };

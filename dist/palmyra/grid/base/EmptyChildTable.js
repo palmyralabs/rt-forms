@@ -1,6 +1,9 @@
-import { jsx as i } from "react/jsx-runtime";
 import '../../../assets/CardLayout.css';/* empty css                         */
-const e = () => /* @__PURE__ */ i("div", { children: /* @__PURE__ */ i("div", { className: "empty-child-card-container", children: "No Data Available" }) });
-export {
-  e as EmptyChildTable
-};
+import { jsx as e } from "react/jsx-runtime";
+//#region src/palmyra/grid/base/EmptyChildTable.tsx
+var t = () => /* @__PURE__ */ e("div", { children: /* @__PURE__ */ e("div", {
+	className: "empty-child-card-container",
+	children: "No Data Available"
+}) });
+//#endregion
+export { t as EmptyChildTable };

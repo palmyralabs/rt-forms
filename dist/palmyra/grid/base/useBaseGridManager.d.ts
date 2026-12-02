@@ -10,6 +10,6 @@ declare const useBaseGridManager: (o: BaseTableOptions) => {
         columns: import('@tanstack/table-core').ColumnDef<unknown, any>[];
         getCoreRowModel: (table: import('@tanstack/table-core').Table<unknown>) => () => import('@tanstack/table-core').RowModel<unknown>;
     };
-    EmptyChildren: import('react').FC<{}> | (() => import("react/jsx-runtime").JSX.Element);
+    EmptyChildren: import('react').FC<{}> | (() => import('react').JSX.Element);
 };
 export { useBaseGridManager };

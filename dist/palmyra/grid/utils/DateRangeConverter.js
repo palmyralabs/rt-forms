@@ -1,46 +1,45 @@
-import o from "dayjs";
-import { getValueByKey as n } from "@palmyralabs/ts-utils";
-function a(t) {
-  return t ? o(t).isValid() : !1;
+import { getValueByKey as e } from "@palmyralabs/ts-utils";
+import t from "dayjs";
+//#region src/palmyra/grid/utils/DateRangeConverter.ts
+function n(e) {
+	return e ? t(e).isValid() : !1;
 }
-class m {
-  serverPattern;
-  constructor(r, e) {
-    this.serverPattern = r.serverPattern || r.displayPattern || e;
-  }
-  getFieldData = (r, e) => n(e.attribute, r);
-  getRawdata = (r, e) => n(e.attribute, r);
-  format(r) {
-    if (r)
-      return a(r.from) ? a(r.to) ? this._formatDate(r.from) + "..." + this._formatDate(r.to) : ">" + this._formatDate(r.from) : a(r.to) ? "<" + this._formatDate(r.to) : void 0;
-  }
-  _formatDate(r) {
-    return o(r).format(this.serverPattern);
-  }
-  parse(r) {
-    var e, s;
-    if (r && typeof r == "string") {
-      const f = r.charAt(0);
-      if (f == ">")
-        e = this._parseDate(r.slice(1));
-      else if (f == "<")
-        s = this._parseDate(r.slice(1));
-      else {
-        const i = r.split("...");
-        e = this._parseDate(i[0]), i[1] && (s = this._parseDate(i[1]));
-      }
-    }
-    return { from: e, to: s };
-  }
-  _parseDate(r) {
-    if (r)
-      return o(r, this.serverPattern).toDate();
-  }
-  convert(r) {
-    return r;
-  }
-  getDefaultValue = (r) => r || "";
-}
-export {
-  m as DateRangeConverter
+var r = class {
+	serverPattern;
+	constructor(e, t) {
+		this.serverPattern = e.serverPattern || e.displayPattern || t;
+	}
+	getFieldData = (t, n) => e(n.attribute, t);
+	getRawdata = (t, n) => e(n.attribute, t);
+	format(e) {
+		if (e) return n(e.from) ? n(e.to) ? this._formatDate(e.from) + "..." + this._formatDate(e.to) : ">" + this._formatDate(e.from) : n(e.to) ? "<" + this._formatDate(e.to) : void 0;
+	}
+	_formatDate(e) {
+		return t(e).format(this.serverPattern);
+	}
+	parse(e) {
+		var t, n;
+		if (e && typeof e == "string") {
+			let r = e.charAt(0);
+			if (r == ">") t = this._parseDate(e.slice(1));
+			else if (r == "<") n = this._parseDate(e.slice(1));
+			else {
+				let r = e.split("...");
+				t = this._parseDate(r[0]), r[1] && (n = this._parseDate(r[1]));
+			}
+		}
+		return {
+			from: t,
+			to: n
+		};
+	}
+	_parseDate(e) {
+		if (e) return t(e, this.serverPattern).toDate();
+	}
+	convert(e) {
+		return e;
+	}
+	getDefaultValue = (e) => e || "";
 };
+//#endregion
+export { r as DateRangeConverter };

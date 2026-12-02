@@ -1,30 +1,30 @@
-import { useState as g, useEffect as f } from "react";
-import { EmptyChildTable as P } from "./EmptyChildTable.js";
-import { getCoreRowModel as w } from "@tanstack/react-table";
-const E = (o) => {
-  const { columnDefs: s, rowData: i, customizer: t } = o, l = o.onColumnSort || (() => {
-  }), m = o.EmptyChild || P, c = o.onRowClick || (() => {
-  }), u = t?.preProcessData || ((n) => n), C = t?.getTableOptions ? t.getTableOptions() : {}, [e, p] = g(o.initParams?.sort || {});
-  t?.preProcessColumns && t?.preProcessColumns(s);
-  const d = {
-    data: u(i),
-    manualSorting: !0,
-    manualFiltering: !0,
-    manualPagination: !0,
-    columns: s,
-    getCoreRowModel: w(),
-    ...C
-  };
-  f(() => {
-    l(e);
-  }, [e]);
-  const S = (n, a) => {
-    var r = { ...e };
-    a == "" ? delete r[n] : r[n] = a, p(r);
-  };
-  return { onColumnSort: o.onColumnSort ? S : () => {
-  }, onRowClick: c, options: d, EmptyChildren: m };
+import { EmptyChildTable as e } from "./EmptyChildTable.js";
+import { useEffect as t, useState as n } from "react";
+import { getCoreRowModel as r } from "@tanstack/react-table";
+//#region src/palmyra/grid/base/useBaseGridManager.tsx
+var i = (i) => {
+	let { columnDefs: a, rowData: o, customizer: s } = i, c = i.onColumnSort || (() => void 0), l = i.EmptyChild || e, u = i.onRowClick || (() => void 0), d = s?.preProcessData || ((e) => e), f = s?.getTableOptions ? s.getTableOptions() : {}, [p, m] = n(i.initParams?.sort || {});
+	s?.preProcessColumns && s?.preProcessColumns(a);
+	let h = {
+		data: d(o),
+		manualSorting: !0,
+		manualFiltering: !0,
+		manualPagination: !0,
+		columns: a,
+		getCoreRowModel: r(),
+		...f
+	};
+	return t(() => {
+		c(p);
+	}, [p]), {
+		onColumnSort: i.onColumnSort ? (e, t) => {
+			var n = { ...p };
+			t == "" ? delete n[e] : n[e] = t, m(n);
+		} : () => void 0,
+		onRowClick: u,
+		options: h,
+		EmptyChildren: l
+	};
 };
-export {
-  E as useBaseGridManager
-};
+//#endregion
+export { i as useBaseGridManager };

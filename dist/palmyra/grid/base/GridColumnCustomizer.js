@@ -1,13 +1,17 @@
-const s = (u, o) => ({ formatCell: (e, t) => {
-  const r = e.attribute;
-  return u[r] ? u[r](t) : t;
-}, formatHeader: (e, t) => {
-  const r = e.attribute;
-  return o?.header?.[r] ? o.header[r](e, t) : t;
-}, formatFooter: (e, t) => {
-  const r = e.attribute;
-  return o?.footer?.[r] ? o.footer[r](e, t) : t;
-} });
-export {
-  s as useGridColumnCustomizer
-};
+//#region src/palmyra/grid/base/GridColumnCustomizer.ts
+var e = (e, t) => ({
+	formatCell: (t, n) => {
+		let r = t.attribute;
+		return e[r] ? e[r](n) : n;
+	},
+	formatHeader: (e, n) => {
+		let r = e.attribute;
+		return t?.header?.[r] ? t.header[r](e, n) : n;
+	},
+	formatFooter: (e, n) => {
+		let r = e.attribute;
+		return t?.footer?.[r] ? t.footer[r](e, n) : n;
+	}
+});
+//#endregion
+export { e as useGridColumnCustomizer };

@@ -17,6 +17,21 @@ interface AclAPIEditorProps {
     };
     gutter?: string;
     icons?: CheckBoxIcons;
+    title?: string;
+    saveLabel?: string;
+    collapsible?: boolean;
+    showSaveButton?: boolean;
+    showSearch?: boolean;
+    showSelectAll?: boolean;
+    readOnly?: boolean;
+    showGroupCount?: boolean;
+    searchPlaceholder?: string;
+    isLoading?: boolean;
+    error?: any;
+    loadingMessage?: string;
+    errorMessage?: string;
+    emptyMessage?: string;
+    onSave?: (data: NestedAPIPermission[]) => void | Promise<any>;
 }
 interface IAclAPIEditor {
     getValue: () => NestedAPIPermission[];

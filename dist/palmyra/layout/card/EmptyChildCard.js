@@ -1,6 +1,8 @@
-import { jsx as r, Fragment as t } from "react/jsx-runtime";
-const d = () => /* @__PURE__ */ r("div", { children: /* @__PURE__ */ r("div", { className: "empty-child-card-container", children: "No Data Available" }) }), e = () => /* @__PURE__ */ r(t, {});
-export {
-  d as EmptyChildCard,
-  e as NoopEmptyChildCard
-};
+import { Fragment as e, jsx as t } from "react/jsx-runtime";
+//#region src/palmyra/layout/card/EmptyChildCard.tsx
+var n = () => /* @__PURE__ */ t("div", { children: /* @__PURE__ */ t("div", {
+	className: "empty-child-card-container",
+	children: "No Data Available"
+}) }), r = () => /* @__PURE__ */ t(e, {});
+//#endregion
+export { n as EmptyChildCard, r as NoopEmptyChildCard };

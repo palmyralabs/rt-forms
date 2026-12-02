@@ -1,6 +1,3 @@
+import { t as e } from "../../chunks/palmyra.js";
 import { AclAPIEditor as t } from "./AclAPIEditor.js";
-import { useAclAPIEditor as e } from "./useAclAPIEditor.js";
-export {
-  t as AclAPIEditor,
-  e as useAclAPIEditor
-};
+export { t as AclAPIEditor, e as useAclAPIEditor };

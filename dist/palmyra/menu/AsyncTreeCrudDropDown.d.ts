@@ -5,5 +5,5 @@ interface drodownInput {
     isSelected?: boolean;
     icons?: CheckBoxIcons;
 }
-declare const AsyncTreeCrudDropDown: (props: drodownInput) => import("react/jsx-runtime").JSX.Element;
+declare const AsyncTreeCrudDropDown: (props: drodownInput) => import('react').JSX.Element;
 export default AsyncTreeCrudDropDown;

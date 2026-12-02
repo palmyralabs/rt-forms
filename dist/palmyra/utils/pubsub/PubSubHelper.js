@@ -1,38 +1,35 @@
-import { topic as c } from "@palmyralabs/ts-utils";
-import { useState as l, useEffect as i } from "react";
-function f(e, u) {
-  c.publish("_keyValue-" + e, u);
+import { useEffect as e, useState as t } from "react";
+import { topic as n } from "@palmyralabs/ts-utils";
+//#region src/palmyra/utils/pubsub/PubSubHelper.ts
+function r(e, t) {
+	n.publish("_keyValue-" + e, t);
 }
-function p(e, u) {
-  const [n, s] = l(u), r = (t, o) => {
-    s(o);
-  };
-  return i(() => {
-    var t = c.subscribe("_keyValue-" + e, r);
-    return () => {
-      c.unsubscribe(t);
-    };
-  }, []), [n, s];
+function i(r, i) {
+	let [a, o] = t(i), s = (e, t) => {
+		o(t);
+	};
+	return e(() => {
+		var e = n.subscribe("_keyValue-" + r, s);
+		return () => {
+			n.unsubscribe(e);
+		};
+	}, []), [a, o];
 }
-function x(e, u) {
-  c.publish("_execute-" + e, u);
+function a(e, t) {
+	n.publish("_execute-" + e, t);
 }
-function _(e, u) {
-  const n = u, s = (t, o) => {
-    n(o);
-  }, r = (t) => {
-    n(t);
-  };
-  return i(() => {
-    var t = c.subscribe("_execute-" + e, s);
-    return () => {
-      c.unsubscribe(t);
-    };
-  }, []), r;
+function o(t, r) {
+	let i = r, a = (e, t) => {
+		i(t);
+	};
+	return e(() => {
+		var e = n.subscribe("_execute-" + t, a);
+		return () => {
+			n.unsubscribe(e);
+		};
+	}, []), (e) => {
+		i(e);
+	};
 }
-export {
-  x as execute,
-  f as setKeyValue,
-  _ as useExecute,
-  p as useKeyValue
-};
+//#endregion
+export { a as execute, r as setKeyValue, o as useExecute, i as useKeyValue };

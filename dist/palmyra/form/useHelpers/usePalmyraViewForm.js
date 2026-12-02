@@ -1,28 +1,32 @@
-import { useContext as P, useRef as i, useEffect as R } from "react";
-import { StoreFactoryContext as h } from "../formContext.js";
-const S = (t) => {
-  const f = t.storeFactory || P(h), n = t.formRef || i(null), a = i(null), d = t.idKey || "id", m = t.endPointOptions || {}, y = (e, r) => typeof e == "string" ? e + "/{" + r + "}" : e, c = () => {
-    const e = t.id, r = d;
-    var g = y(t.endPoint, r);
-    const D = f.getFormStore({}, g, r);
-    var F = {
-      options: {
-        ...m,
-        [r]: e
-      },
-      errorHandler: t.onQueryFailure
-    };
-    return D.get(F).then((s) => {
-      const u = t.onQueryData, o = u ? u(s) : s;
-      return n.current && n.current.setData(o), a.current = o, Promise.resolve(o);
-    });
-  }, l = () => {
-    c();
-  };
-  return R(() => {
-    c();
-  }, [t.id]), { getData: () => a.current, formRef: n, refresh: l };
+import { StoreFactoryContext as e } from "../formContext.js";
+import { useContext as t, useEffect as n, useRef as r } from "react";
+//#region src/palmyra/form/useHelpers/usePalmyraViewForm.tsx
+var i = (i) => {
+	let a = i.storeFactory || t(e), o = i.formRef || r(null), s = r(null), c = i.idKey || "id", l = i.endPointOptions || {}, u = (e, t) => typeof e == "string" ? e + "/{" + t + "}" : e, d = () => {
+		let e = i.id, t = c;
+		var n = u(i.endPoint, t);
+		let r = a.getFormStore({}, n, t);
+		var d = {
+			options: {
+				...l,
+				[t]: e
+			},
+			errorHandler: i.onQueryFailure
+		};
+		return r.get(d).then((e) => {
+			let t = i.onQueryData, n = t ? t(e) : e;
+			return o.current && o.current.setData(n), s.current = n, Promise.resolve(n);
+		});
+	};
+	return n(() => {
+		d();
+	}, [i.id]), {
+		getData: () => s.current,
+		formRef: o,
+		refresh: () => {
+			d();
+		}
+	};
 };
-export {
-  S as usePalmyraViewForm
-};
+//#endregion
+export { i as usePalmyraViewForm };

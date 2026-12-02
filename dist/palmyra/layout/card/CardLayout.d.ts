@@ -10,6 +10,6 @@ interface CardLayoutInput {
     childKeyProvider?: (data: any, index: number) => string | number;
     preProcess?: (data: any, index: number) => any;
 }
-declare const CardLayout: (props: CardLayoutInput) => import("react/jsx-runtime").JSX.Element;
+declare const CardLayout: (props: CardLayoutInput) => import('react').JSX.Element;
 export { CardLayout };
 export type { CardLayoutInput };

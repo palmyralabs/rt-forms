@@ -1,162 +1,143 @@
-import { jsx as a, Fragment as f, jsxs as h } from "react/jsx-runtime";
-import { forwardRef as V, useRef as x, useState as I, useImperativeHandle as j, useEffect as F } from "react";
-import { A as $, I as G } from "../../chunks/index.js";
-import U from "react-accessible-treeview";
-import q from "classnames";
-import "../../chunks/iconBase.js";
-import { C as z } from "../../chunks/CheckBoxIcon.js";
-const ee = V(function(o, s) {
-  const l = o.groupId, d = x(null), g = s || x(null);
-  let O = { name: "", id: -1, parent: null, children: [], isBranch: !0 };
-  const [u, y] = I([O]), [w, b] = I([]), A = o.storeFactory.getTreeStore({ endPointOptions: { groupId: l } }, o.endPoint);
-  j(g, () => ({
-    getValue() {
-      return R();
-    }
-  }), [l, u, w]);
-  const D = (n, c, e) => n.map((r) => (r.id === c && !r.loaded && (r.loaded = !0, r.children = e.filter((i) => c == i.parent).map((i) => i.id)), r)).concat(e), E = (n) => n.split(",").map((e) => parseInt(e)), L = (n, c) => n.map((t) => {
-    const r = t.children || "";
-    return {
-      id: t.id,
-      name: t.name,
-      parent: t.parent ? t.parent : c,
-      children: t.children ? E(t.children) : [],
-      isBranch: r.length > 0,
-      loaded: !0,
-      metadata: { menuCode: t.code }
-    };
-  });
-  F(() => {
-    A.getRoot().then((n) => {
-      let c = n?.result.filter((r) => r.mask == 2).map((r) => r.id);
-      var e = L(n.result, -1);
-      const t = D(u, -1, e);
-      y(t), b(c);
-    });
-  }, [l]);
-  const R = () => {
-    const n = {}, c = {
-      name: "root",
-      children: [],
-      id: -1
-    };
-    return u.forEach((e) => {
-      if (e.metadata?.selected == null)
-        return;
-      const t = e.parent > 0 ? e.parent : null;
-      n[e.id] = {
-        menuId: e.id,
-        parent: t,
-        name: e.name,
-        mask: e.metadata?.selected,
-        menuCode: e.metadata?.menuCode,
-        children: []
-      }, t == null && e.id > 0 && c.children.push(n[e.id]);
-    }), u.forEach((e) => {
-      const t = e.id, r = n[t];
-      r && e.children && e.children.forEach((i) => {
-        const N = n[i];
-        N && r.children.push(N);
-      });
-    }), c;
-  }, v = o.icons, T = v?.loading || $;
-  return /* @__PURE__ */ a(f, { children: /* @__PURE__ */ h("div", { children: [
-    /* @__PURE__ */ a(
-      "div",
-      {
-        className: "visually-hidden",
-        ref: d,
-        role: "alert",
-        "aria-live": "polite"
-      }
-    ),
-    /* @__PURE__ */ a("div", { className: "checkbox", children: /* @__PURE__ */ a(
-      U,
-      {
-        data: u,
-        selectedIds: w,
-        "aria-label": "Checkbox tree",
-        multiSelect: !0,
-        propagateSelect: !0,
-        togglableSelect: !0,
-        propagateSelectUpwards: !0,
-        nodeRenderer: ({
-          element: n,
-          isBranch: c,
-          isExpanded: e,
-          isSelected: t,
-          isHalfSelected: r,
-          getNodeProps: i,
-          level: N,
-          handleSelect: S,
-          handleExpand: B
-        }) => {
-          const C = r ? 1 : t ? 2 : 0;
-          n.metadata ? n.metadata.selected = C : n.metadata = { selected: C };
-          const M = (m, k) => m && k.children.length === 0 ? /* @__PURE__ */ h(f, { children: [
-            /* @__PURE__ */ h(
-              "span",
-              {
-                role: "alert",
-                "aria-live": "assertive",
-                className: "visually-hidden",
-                children: [
-                  "loading ",
-                  k.name
-                ]
-              }
-            ),
-            /* @__PURE__ */ a(
-              T,
-              {
-                "aria-hidden": !0,
-                className: "loading-icon"
-              }
-            )
-          ] }) : /* @__PURE__ */ a(H, { isOpen: m, icon: v?.arrow }), P = (m) => {
-            o.readOnly || (S(m), m.stopPropagation);
-          };
-          return /* @__PURE__ */ h(
-            "div",
-            {
-              ...i({ onClick: B }),
-              children: [
-                /* @__PURE__ */ a(
-                  z,
-                  {
-                    className: "checkbox-icon",
-                    onClick: P,
-                    icons: v,
-                    readOnly: o.readOnly,
-                    variant: r ? "some" : t ? "all" : "none"
-                  }
-                ),
-                /* @__PURE__ */ h("div", { className: "menu-list", children: [
-                  /* @__PURE__ */ a("div", { className: "text-icon", children: /* @__PURE__ */ a("span", { className: "menu-name", children: n.name }) }),
-                  /* @__PURE__ */ a("div", { children: c ? M(e, n) : /* @__PURE__ */ a(f, { children: o.fineGrained ? "" : /* @__PURE__ */ a(J, { element: n, isSelected: t }) }) })
-                ] })
-              ]
-            }
-          );
-        }
-      }
-    ) })
-  ] }) });
-}), H = (p) => {
-  const { isOpen: o, className: s } = p, l = p.icon || G, d = "arrow", g = q(
-    d,
-    { [`${d}--closed`]: !o },
-    { [`${d}--open`]: o },
-    s
-  );
-  return /* @__PURE__ */ a(l, { className: g });
-}, J = (p) => {
-  const [o, s] = I(!1);
-  return /* @__PURE__ */ a(f, { children: /* @__PURE__ */ a("div", { className: "crud-dropdown-container", children: /* @__PURE__ */ a("span", { className: "crud-dropdown-text", onClick: () => {
-    s(!o);
-  }, children: "crud - under construction" }) }) });
+import '../../assets/AsyncTreeMenu.css';/* empty css                         */
+import { n as e, r as t } from "../../chunks/io.js";
+import { CheckBoxIcon as n } from "./CheckBoxIcon.js";
+import { forwardRef as r, useEffect as i, useImperativeHandle as a, useRef as o, useState as s } from "react";
+import { Fragment as c, jsx as l, jsxs as u } from "react/jsx-runtime";
+import d from "react-accessible-treeview";
+import f from "classnames";
+//#region src/palmyra/menu/AsyncTreeMenuEditor.tsx
+var p = r(function(e, r) {
+	let f = e.groupId, p = o(null), g = r || o(null), [_, v] = s([{
+		name: "",
+		id: -1,
+		parent: null,
+		children: [],
+		isBranch: !0
+	}]), [y, b] = s([]), x = e.storeFactory.getTreeStore({ endPointOptions: { groupId: f } }, e.endPoint);
+	a(g, () => ({ getValue() {
+		return T();
+	} }), [
+		f,
+		_,
+		y
+	]);
+	let S = (e, t, n) => e.map((e) => (e.id === t && !e.loaded && (e.loaded = !0, e.children = n.filter((e) => t == e.parent).map((e) => e.id)), e)).concat(n), C = (e) => e.split(",").map((e) => parseInt(e)), w = (e, t) => e.map((e) => {
+		let n = e.children || "";
+		return {
+			id: e.id,
+			name: e.name,
+			parent: e.parent ? e.parent : t,
+			children: e.children ? C(e.children) : [],
+			isBranch: n.length > 0,
+			loaded: !0,
+			metadata: { menuCode: e.code }
+		};
+	});
+	i(() => {
+		x.getRoot().then((e) => {
+			let t = e?.result.filter((e) => e.mask == 2).map((e) => e.id);
+			var n = w(e.result, -1);
+			let r = S(_, -1, n);
+			v(r), b(t);
+		});
+	}, [f]);
+	let T = () => {
+		let e = {}, t = {
+			name: "root",
+			children: [],
+			id: -1
+		};
+		return _.forEach((n) => {
+			if (n.metadata?.selected == null) return;
+			let r = n.parent > 0 ? n.parent : null;
+			e[n.id] = {
+				menuId: n.id,
+				parent: r,
+				name: n.name,
+				mask: n.metadata?.selected,
+				menuCode: n.metadata?.menuCode,
+				children: []
+			}, r == null && n.id > 0 && t.children.push(e[n.id]);
+		}), _.forEach((t) => {
+			let n = t.id, r = e[n];
+			r && t.children && t.children.forEach((t) => {
+				let n = e[t];
+				n && r.children.push(n);
+			});
+		}), t;
+	}, E = e.icons, D = E?.loading || t;
+	return /* @__PURE__ */ l(c, { children: /* @__PURE__ */ u("div", { children: [/* @__PURE__ */ l("div", {
+		className: "visually-hidden",
+		ref: p,
+		role: "alert",
+		"aria-live": "polite"
+	}), /* @__PURE__ */ l("div", {
+		className: "checkbox",
+		children: /* @__PURE__ */ l(d, {
+			data: _,
+			selectedIds: y,
+			"aria-label": "Checkbox tree",
+			multiSelect: !0,
+			propagateSelect: !0,
+			togglableSelect: !0,
+			propagateSelectUpwards: !0,
+			nodeRenderer: ({ element: t, isBranch: r, isExpanded: i, isSelected: a, isHalfSelected: o, getNodeProps: s, level: d, handleSelect: f, handleExpand: p }) => {
+				let g = o ? 1 : a ? 2 : 0;
+				t.metadata ? t.metadata.selected = g : t.metadata = { selected: g };
+				let _ = (e, t) => e && t.children.length === 0 ? /* @__PURE__ */ u(c, { children: [/* @__PURE__ */ u("span", {
+					role: "alert",
+					"aria-live": "assertive",
+					className: "visually-hidden",
+					children: ["loading ", t.name]
+				}), /* @__PURE__ */ l(D, {
+					"aria-hidden": !0,
+					className: "loading-icon"
+				})] }) : /* @__PURE__ */ l(m, {
+					isOpen: e,
+					icon: E?.arrow
+				}), v = (t) => {
+					e.readOnly || (f(t), t.stopPropagation);
+				};
+				return /* @__PURE__ */ u("div", {
+					...s({ onClick: p }),
+					children: [/* @__PURE__ */ l(n, {
+						className: "checkbox-icon",
+						onClick: v,
+						icons: E,
+						readOnly: e.readOnly,
+						variant: o ? "some" : a ? "all" : "none"
+					}), /* @__PURE__ */ u("div", {
+						className: "menu-list",
+						children: [/* @__PURE__ */ l("div", {
+							className: "text-icon",
+							children: /* @__PURE__ */ l("span", {
+								className: "menu-name",
+								children: t.name
+							})
+						}), /* @__PURE__ */ l("div", { children: r ? _(i, t) : /* @__PURE__ */ l(c, { children: e.fineGrained ? "" : /* @__PURE__ */ l(h, {
+							element: t,
+							isSelected: a
+						}) }) })]
+					})]
+				});
+			}
+		})
+	})] }) });
+}), m = (t) => {
+	let { isOpen: n, className: r } = t, i = t.icon || e, a = "arrow", o = f(a, { [`${a}--closed`]: !n }, { [`${a}--open`]: n }, r);
+	return /* @__PURE__ */ l(i, { className: o });
+}, h = (e) => {
+	let [t, n] = s(!1);
+	return /* @__PURE__ */ l(c, { children: /* @__PURE__ */ l("div", {
+		className: "crud-dropdown-container",
+		children: /* @__PURE__ */ l("span", {
+			className: "crud-dropdown-text",
+			onClick: () => {
+				n(!t);
+			},
+			children: "crud - under construction"
+		})
+	}) });
 };
-export {
-  ee as AsyncTreeMenuEditor,
-  z as CheckBoxIcon
-};
+//#endregion
+export { p as AsyncTreeMenuEditor, n as CheckBoxIcon };

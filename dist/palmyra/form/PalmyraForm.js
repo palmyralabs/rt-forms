@@ -1,24 +1,34 @@
-import { jsx as t, Fragment as c } from "react/jsx-runtime";
-import { forwardRef as s, useRef as o, useContext as g, useImperativeHandle as F, useEffect as h } from "react";
-import { StoreFactoryContext as i, FormManagerContext as C } from "./formContext.js";
-import { FieldGroup as V } from "./FieldGroup.js";
-import { useFormManager as y } from "./useHelpers/useFormManager.js";
-const j = s(function(e, a) {
-  const l = a || o(null), d = e.storeFactory || g(i), m = o(null), n = e.formData, f = e.onValidChange, r = y(e);
-  return F(l, () => ({
-    getData() {
-      return r.getData();
-    },
-    isValid() {
-      return r.isValid();
-    },
-    setData(u) {
-      r.setData(u);
-    }
-  }), [n, f]), h(() => {
-    r.isValid() && e.onValidChange && e.onValidChange(!0);
-  }, [n]), /* @__PURE__ */ t(c, { children: /* @__PURE__ */ t(i.Provider, { value: d, children: /* @__PURE__ */ t(C.Provider, { value: r, children: /* @__PURE__ */ t(V, { name: "_default", ref: m, children: e.children }) }) }) });
+import { FormManagerContext as e, StoreFactoryContext as t } from "./formContext.js";
+import { FieldGroup as n } from "./FieldGroup.js";
+import { useFormManager as r } from "./useHelpers/useFormManager.js";
+import { forwardRef as i, useContext as a, useEffect as o, useImperativeHandle as s, useRef as c } from "react";
+import { Fragment as l, jsx as u } from "react/jsx-runtime";
+//#region src/palmyra/form/PalmyraForm.tsx
+var d = i(function(i, d) {
+	let f = d || c(null), p = i.storeFactory || a(t), m = c(null), h = i.formData, g = i.onValidChange, _ = r(i);
+	return s(f, () => ({
+		getData() {
+			return _.getData();
+		},
+		isValid() {
+			return _.isValid();
+		},
+		setData(e) {
+			_.setData(e);
+		}
+	}), [h, g]), o(() => {
+		_.isValid() && i.onValidChange && i.onValidChange(!0);
+	}, [h]), /* @__PURE__ */ u(l, { children: /* @__PURE__ */ u(t.Provider, {
+		value: p,
+		children: /* @__PURE__ */ u(e.Provider, {
+			value: _,
+			children: /* @__PURE__ */ u(n, {
+				name: "_default",
+				ref: m,
+				children: i.children
+			})
+		})
+	}) });
 });
-export {
-  j as PalmyraForm
-};
+//#endregion
+export { d as PalmyraForm };

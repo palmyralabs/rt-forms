@@ -1,79 +1,79 @@
-import { jsx as l } from "react/jsx-runtime";
-import { useState as m, useRef as a, useEffect as k } from "react";
-import { getFilteredRowModel as p } from "@tanstack/react-table";
-const T = () => {
-  const [c, s] = m({}), t = a({}), n = a(null);
-  return { getTableOptions: () => ({
-    state: {
-      rowSelection: c
-    },
-    enableRowSelection: !0,
-    onRowSelectionChange: s,
-    getFilteredRowModel: p(),
-    debug: !0
-  }), preProcessColumns: (f) => {
-    const S = {
-      id: "select",
-      header: ({ table: e }) => /* @__PURE__ */ l(
-        h,
-        {
-          checked: (() => {
-            try {
-              return e.getIsAllRowsSelected();
-            } catch {
-              return !1;
-            }
-          })(),
-          indeterminate: e.getIsSomeRowsSelected(),
-          onChange: (o) => {
-            const u = o.target?.checked, r = e.getFilteredRowModel().rows;
-            u ? r.forEach((d) => {
-              const i = d.original.id;
-              t.current[i] = !0;
-            }) : r.forEach((d) => {
-              const i = d.original.id;
-              delete t.current[i];
-            }), e.getToggleAllRowsSelectedHandler()(o);
-          }
-        }
-      ),
-      cell: ({ row: e }) => {
-        const g = (o) => {
-          const r = e.original.id;
-          e.getIsSelected() ? delete t.current[r] : t.current[r] = !0, e.getToggleSelectedHandler()(o);
-        };
-        return /* @__PURE__ */ l("div", { className: "px-1", children: /* @__PURE__ */ l(
-          h,
-          {
-            checked: e.getIsSelected(),
-            disabled: !e.getCanSelect(),
-            indeterminate: e.getIsSomeSelected(),
-            onChange: g
-          }
-        ) });
-      }
-    };
-    f.push(S);
-  }, getTableRef: () => n, getSelectedIds: () => t.current };
+import { useEffect as e, useRef as t, useState as n } from "react";
+import { jsx as r } from "react/jsx-runtime";
+import { getFilteredRowModel as i } from "@tanstack/react-table";
+//#region src/palmyra/grid/base/CheckboxGridEnhancer.tsx
+var a = () => {
+	let [e, a] = n({}), [, s] = n(!1), c = t(!1), l = t({}), u = t({}), d = t(null), f = (e) => {
+		c.current = e, s(e);
+	};
+	return {
+		getTableOptions: () => ({
+			state: { rowSelection: e },
+			enableRowSelection: !0,
+			onRowSelectionChange: a,
+			getFilteredRowModel: i(),
+			getRowId: (e) => String(e.id),
+			debug: !0
+		}),
+		preProcessColumns: (e) => {
+			e.push({
+				id: "select",
+				header: ({ table: e }) => /* @__PURE__ */ r(o, {
+					checked: c.current || (() => {
+						try {
+							return e.getIsAllRowsSelected();
+						} catch {
+							return !1;
+						}
+					})(),
+					indeterminate: !c.current && e.getIsSomeRowsSelected(),
+					onChange: (t) => {
+						t?.stopPropagation?.();
+						let n = t.target?.checked, r = e.getFilteredRowModel().rows;
+						n ? r.forEach((e) => {
+							let t = e.original.id;
+							l.current[t] = !0, u.current[t] = e.original;
+						}) : (f(!1), r.forEach((e) => {
+							let t = e.original.id;
+							delete l.current[t], delete u.current[t];
+						})), e.getToggleAllRowsSelectedHandler()(t);
+					}
+				}),
+				cell: ({ row: e }) => /* @__PURE__ */ r("div", {
+					className: "px-1",
+					onClick: (e) => e.stopPropagation(),
+					children: /* @__PURE__ */ r(o, {
+						checked: e.getIsSelected(),
+						disabled: !e.getCanSelect(),
+						indeterminate: e.getIsSomeSelected(),
+						onChange: (t) => {
+							t?.stopPropagation?.();
+							let n = e.original, r = n.id;
+							e.getIsSelected() ? (delete l.current[r], delete u.current[r]) : (l.current[r] = !0, u.current[r] = n), e.getToggleSelectedHandler()(t);
+						}
+					})
+				})
+			});
+		},
+		getTableRef: () => d,
+		getSelectedIds: () => l.current,
+		getSelectedRows: () => Object.keys(u.current).map((e) => u.current[e]),
+		isSelectAllPages: () => c.current,
+		resetSelectAll: () => {
+			c.current = !1, s(!1), l.current = {}, u.current = {}, a({});
+		}
+	};
 };
-function h({
-  indeterminate: c,
-  className: s = "",
-  ...t
-}) {
-  const n = a(null);
-  return k(() => {
-    typeof c == "boolean" && (n.current.indeterminate = !t.checked && c);
-  }, [n, c]), /* @__PURE__ */ l(
-    "input",
-    {
-      type: "checkbox",
-      ref: n,
-      className: s + " cursor-pointer",
-      ...t
-    }
-  );
+function o({ indeterminate: n, className: i = "", ...a }) {
+	let o = t(null);
+	return e(() => {
+		typeof n == "boolean" && (o.current.indeterminate = !a.checked && n);
+	}, [o, n]), /* @__PURE__ */ r("input", {
+		type: "checkbox",
+		ref: o,
+		className: i + " cursor-pointer",
+		...a
+	});
 }
-export {
-  T as CheckboxGridEnhancer
-};
+//#endregion
+export { a as CheckboxGridEnhancer };

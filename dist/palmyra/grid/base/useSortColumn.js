@@ -1,24 +1,26 @@
-import { useState as u } from "react";
-const m = ({ sortDisabled: o, onSortChange: t, initMode: s = "" }) => {
-  const c = s == "desc" || s == "asc" ? s : "", [e, a] = u(c);
-  var r = e;
-  return { sortColumn: () => {
-    if (!(t === void 0 || o)) {
-      switch (r) {
-        case "asc":
-          r = "desc";
-          break;
-        case "desc":
-          r = "";
-          break;
-        default:
-          r = "asc";
-          break;
-      }
-      a(r);
-    }
-  }, order: r, sortOrder: e };
+import { useState as e } from "react";
+//#region src/palmyra/grid/base/useSortColumn.tsx
+var t = ({ sortDisabled: t, onSortChange: n, initMode: r = "" }) => {
+	let [i, a] = e(r == "desc" || r == "asc" ? r : "");
+	var o = i;
+	return {
+		sortColumn: () => {
+			if (!(n === void 0 || t)) {
+				switch (o) {
+					case "asc":
+						o = "desc";
+						break;
+					case "desc":
+						o = "";
+						break;
+					default: o = "asc";
+				}
+				a(o);
+			}
+		},
+		order: o,
+		sortOrder: i
+	};
 };
-export {
-  m as useSortColumn
-};
+//#endregion
+export { t as useSortColumn };

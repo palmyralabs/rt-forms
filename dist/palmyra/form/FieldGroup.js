@@ -1,10 +1,13 @@
-import { jsx as o, Fragment as a } from "react/jsx-runtime";
-import { forwardRef as i, useRef as u, useContext as l, useImperativeHandle as m } from "react";
-import { FormManagerContext as d, FieldGroupManagerContext as f } from "./formContext.js";
-const M = i(function(r, e) {
-  const t = e || u(null), n = l(d).registerFieldGroupManager(r);
-  return m(t, () => ({}), [r.name, n]), /* @__PURE__ */ o(a, { children: /* @__PURE__ */ o(f.Provider, { value: n, children: r.children }) });
+import { FieldGroupManagerContext as e, FormManagerContext as t } from "./formContext.js";
+import { forwardRef as n, useContext as r, useImperativeHandle as i, useRef as a } from "react";
+import { Fragment as o, jsx as s } from "react/jsx-runtime";
+//#region src/palmyra/form/FieldGroup.tsx
+var c = n(function(n, c) {
+	let l = c || a(null), u = r(t).registerFieldGroupManager(n);
+	return i(l, () => ({}), [n.name, u]), /* @__PURE__ */ s(o, { children: /* @__PURE__ */ s(e.Provider, {
+		value: u,
+		children: n.children
+	}) });
 });
-export {
-  M as FieldGroup
-};
+//#endregion
+export { c as FieldGroup };

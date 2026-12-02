@@ -6,5 +6,5 @@ interface ICheckBoxIconInput {
     className?: string;
     onClick?: (e: any) => void;
 }
-declare const CheckBoxIcon: (props: ICheckBoxIconInput) => import("react/jsx-runtime").JSX.Element;
+declare const CheckBoxIcon: (props: ICheckBoxIconInput) => import('react').JSX.Element;
 export { CheckBoxIcon };

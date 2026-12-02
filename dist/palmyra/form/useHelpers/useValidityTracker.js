@@ -1,20 +1,21 @@
-import { delayGenerator as o } from "@palmyralabs/ts-utils";
-import { useRef as f, useCallback as d } from "react";
-const b = (n, s) => {
-  const r = f({}), c = d(() => o(s), [s])(), u = (e, i) => {
-    if (i) {
-      if (!r.current[e])
-        return;
-      delete r.current[e], t() && c(n, !0);
-    } else {
-      if (r.current[e])
-        return;
-      const l = t();
-      r.current[e] = e, l && c(n, !1);
-    }
-  }, t = () => Object.keys(r.current).length == 0;
-  return { isValid: t, setValidity: u };
+import { useCallback as e, useRef as t } from "react";
+import { delayGenerator as n } from "@palmyralabs/ts-utils";
+//#region src/palmyra/form/useHelpers/useValidityTracker.tsx
+var r = (r, i) => {
+	let a = t({}), o = e(() => n(i), [i])(), s = (e, t) => {
+		if (t) {
+			if (!a.current[e]) return;
+			delete a.current[e], c() && o(r, !0);
+		} else {
+			if (a.current[e]) return;
+			let t = c();
+			a.current[e] = e, t && o(r, !1);
+		}
+	}, c = () => Object.keys(a.current).length == 0;
+	return {
+		isValid: c,
+		setValidity: s
+	};
 };
-export {
-  b as useValidityTracker
-};
+//#endregion
+export { r as useValidityTracker };

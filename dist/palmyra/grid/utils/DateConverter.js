@@ -1,28 +1,27 @@
 import e from "dayjs";
-class s {
-  serverPattern;
-  displayPattern;
-  constructor(r, t) {
-    this.serverPattern = r.serverPattern || r.displayPattern || t, this.displayPattern = r.displayPattern || t;
-  }
-  format(r) {
-    return r && e(r, this.serverPattern).format(this.displayPattern);
-  }
-  parse(r) {
-    if (r) {
-      if (r instanceof Date)
-        return r;
-      const t = Number(r);
-      return !isNaN(t) && t.toString() === r.toString() ? new Date(t) : e(r, this.serverPattern).toDate();
-    }
-    return r;
-  }
-  convert(r) {
-    const t = this.parse(r);
-    return t && t instanceof Date && this.displayPattern ? e(t).format(this.displayPattern) : r;
-  }
-  getDefaultValue = (r) => r || "";
-}
-export {
-  s as DateTimeConverter
+//#region src/palmyra/grid/utils/DateConverter.ts
+var t = class {
+	serverPattern;
+	displayPattern;
+	constructor(e, t) {
+		this.serverPattern = e.serverPattern || e.displayPattern || t, this.displayPattern = e.displayPattern || t;
+	}
+	format(t) {
+		return t && e(t, this.serverPattern).format(this.displayPattern);
+	}
+	parse(t) {
+		if (t) {
+			if (t instanceof Date) return t;
+			let n = Number(t);
+			return !isNaN(n) && n.toString() === t.toString() ? new Date(n) : e(t, this.serverPattern).toDate();
+		}
+		return t;
+	}
+	convert(t) {
+		let n = this.parse(t);
+		return n && n instanceof Date && this.displayPattern ? e(n).format(this.displayPattern) : t;
+	}
+	getDefaultValue = (e) => e || "";
 };
+//#endregion
+export { t as DateTimeConverter };

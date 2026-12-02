@@ -1,9 +1,8 @@
-const o = (e) => {
-  const n = e.onSaveFailure || (() => {
-  }), a = e.onSaveSuccess || (() => {
-  }), c = e.preSave || ((S) => S);
-  return { onSaveFailure: n, onSaveSuccess: a, preSave: c };
-};
-export {
-  o as getHandlers
-};
+//#region src/palmyra/form/useHelpers/utils.ts
+var e = (e) => ({
+	onSaveFailure: e.onSaveFailure || (() => {}),
+	onSaveSuccess: e.onSaveSuccess || (() => {}),
+	preSave: e.preSave || ((e) => e)
+});
+//#endregion
+export { e as getHandlers };

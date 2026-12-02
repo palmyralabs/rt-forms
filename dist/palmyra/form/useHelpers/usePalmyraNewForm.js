@@ -1,19 +1,23 @@
-import { useContext as d, useRef as D } from "react";
-import { getHandlers as S } from "./utils.js";
-import { StoreFactoryContext as y } from "../formContext.js";
-const j = (e) => {
-  const a = e.storeFactory || d(y), t = e.formRef || D(null), s = e.endPointOptions || {}, { onSaveFailure: c, onSaveSuccess: i, preSave: u } = S(e), n = () => t.current ? t.current.getData() : e.initialData, f = (o) => {
-    t.current && t.current.setData(o);
-  };
-  return { getData: n, saveData: (o) => {
-    if (o || t && t.current) {
-      var m = e.endPoint;
-      const l = a.getFormStore({}, m, "id"), v = o || n(), P = u(v);
-      return l.post(P, { endPointVars: s }).then((r) => (e.refreshOnSaveResponse != !1 && f(r), i(r), Promise.resolve(r))).catch((r) => (c(r), Promise.reject(r)));
-    } else
-      return Promise.reject("invalid data");
-  }, formRef: t };
+import { StoreFactoryContext as e } from "../formContext.js";
+import { getHandlers as t } from "./utils.js";
+import { useContext as n, useRef as r } from "react";
+//#region src/palmyra/form/useHelpers/usePalmyraNewForm.tsx
+var i = (i) => {
+	let a = i.storeFactory || n(e), o = i.formRef || r(null), s = i.endPointOptions || {}, { onSaveFailure: c, onSaveSuccess: l, preSave: u } = t(i), d = () => o.current ? o.current.getData() : i.initialData, f = (e) => {
+		o.current && o.current.setData(e);
+	};
+	return {
+		getData: d,
+		saveData: (e) => {
+			if (e || o && o.current) {
+				var t = i.endPoint;
+				let n = a.getFormStore({}, t, "id"), r = e || d(), o = u(r);
+				return n.post(o, { endPointVars: s }).then((e) => (i.refreshOnSaveResponse != 0 && f(e), l(e), Promise.resolve(e))).catch((e) => (c(e), Promise.reject(e)));
+			}
+			return Promise.reject("invalid data");
+		},
+		formRef: o
+	};
 };
-export {
-  j as usePalmyraNewForm
-};
+//#endregion
+export { i as usePalmyraNewForm };

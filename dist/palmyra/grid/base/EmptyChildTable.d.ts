@@ -1,2 +1,2 @@
-declare const EmptyChildTable: () => import("react/jsx-runtime").JSX.Element;
+declare const EmptyChildTable: () => import('react').JSX.Element;
 export { EmptyChildTable };

@@ -1,157 +1,142 @@
-import { jsx as n, Fragment as y, jsxs as p } from "react/jsx-runtime";
-import { useRef as A, useState as B, useEffect as M } from "react";
-import U from "react-accessible-treeview";
-import F from "classnames";
-import "../../chunks/iconBase.js";
-import { useNavigate as H } from "react-router-dom";
-import { A as K, a as Y } from "../../chunks/index.js";
-import { SimpleIconProvider as $ } from "./IconProvider.js";
-const b = "palmyra.rui.sidemenu.expanded", w = "palmyra.rui.sidemenu.expanded.selected";
-function te(d) {
-  const m = H(), f = A(null);
-  let g = { name: "", id: -1, parent: null, children: [], isBranch: !0 };
-  const [s, I] = B({ data: [g], expandedIds: [], selectedId: [] }), C = d.store, o = A([]), T = (e, a, t) => e.map((c) => (c.id === a && !c.loaded && (c.loaded = !0, c.children = t.filter((l) => a == l.parent).map((l) => l.id)), c)).concat(t), L = (e) => e.split(",").map((t) => parseInt(t)), R = (e, a) => e && Array.isArray(e) ? e.map((r) => {
-    const c = r.children || "";
-    return {
-      id: r.id,
-      name: r.name,
-      parent: r.parent ? r.parent : a,
-      children: r.children ? L(r.children) : [],
-      isBranch: c.length > 0,
-      loaded: !0,
-      metadata: {
-        code: r.code,
-        action: r.action,
-        target: r.target
-      }
-    };
-  }) : [];
-  function N(e) {
-    return typeof e == "number" ? e : parseInt(e);
-  }
-  M(() => {
-    C.getRoot().then((e) => {
-      var a = R(e.result, -1);
-      const t = T(s.data, -1, a), r = (localStorage.getItem(b) || "").split(",");
-      o.current = r.map((i) => N(i)).filter((i) => a.some((u) => u.id == i));
-      const l = (localStorage.getItem(w) || "").split(",").map((i) => N(i)).filter((i) => a.some((u) => u.id == i));
-      I({ data: t, expandedIds: o.current, selectedId: l });
-    });
-  }, []);
-  const _ = () => {
-    localStorage.setItem(b, o.current.join());
-  }, D = (e) => {
-    localStorage.setItem(w, e);
-  }, O = (e) => {
-    if (!e.isBranch && e.metadata?.code) {
-      const a = e.metadata.code;
-      m(a);
-    } else if (e.metadata?.target) {
-      const a = e.metadata.target;
-      m(a);
-    }
-  }, v = (e) => {
-    o.current = o.current.filter((t) => t !== e), (s?.data.filter((t) => t.parent === e)).forEach((t) => v(t.id));
-  }, k = d.iconProvider || $, S = d.icons, P = S?.loading || K;
-  return /* @__PURE__ */ n(y, { children: /* @__PURE__ */ p("div", { className: "sidebar-asyn-menu", children: [
-    /* @__PURE__ */ n(
-      "div",
-      {
-        className: "visually-hidden",
-        ref: f,
-        role: "alert",
-        "aria-live": "polite"
-      }
-    ),
-    /* @__PURE__ */ n("div", { className: "checkbox", children: s.data.length > 1 && /* @__PURE__ */ n(
-      U,
-      {
-        className: "async-tree-menu-container",
-        data: s.data,
-        "aria-label": "Checkbox tree",
-        onExpand: (e) => {
-          const a = e.isExpanded, t = e.element;
-          a ? t.id !== "" && !o.current.includes(t.id) && o.current.push(t.id) : v(t.id), _();
-        },
-        onSelect: (e) => {
-          const a = e.isSelected, t = e.element;
-          a && !e.isHalfSelected && t.id !== "" && D(t.id);
-        },
-        propagateSelect: !1,
-        togglableSelect: !0,
-        multiSelect: !1,
-        selectedIds: s.selectedId,
-        expandedIds: s.expandedIds,
-        propagateSelectUpwards: !0,
-        nodeRenderer: ({
-          element: e,
-          isBranch: a,
-          isExpanded: t,
-          isSelected: r,
-          isHalfSelected: c,
-          getNodeProps: l,
-          level: i,
-          handleSelect: u,
-          handleExpand: V
-        }) => {
-          const j = (h, E) => h && E.children.length === 0 ? /* @__PURE__ */ p(y, { children: [
-            /* @__PURE__ */ p(
-              "span",
-              {
-                role: "alert",
-                "aria-live": "assertive",
-                className: "visually-hidden",
-                children: [
-                  "loading ",
-                  E.name
-                ]
-              }
-            ),
-            /* @__PURE__ */ n(
-              P,
-              {
-                "aria-hidden": !0,
-                className: "loading-icon"
-              }
-            )
-          ] }) : /* @__PURE__ */ n(W, { isOpen: h, icon: S?.arrow }), x = k.getIcon(e.metadata.code);
-          return /* @__PURE__ */ n(
-            "div",
-            {
-              ...l({ onClick: V }),
-              style: { marginLeft: 5 * (i - 1) },
-              children: /* @__PURE__ */ p(
-                "div",
-                {
-                  className: r ? "async-tree-menu-selected-list" : "async-tree-menu-list",
-                  onClick: (h) => {
-                    r || u(h), O(e);
-                  },
-                  children: [
-                    /* @__PURE__ */ p("div", { className: "async-tree-menu-list-text-container", children: [
-                      /* @__PURE__ */ n("div", { className: "menu-icon", children: x && /* @__PURE__ */ n(x, {}) }),
-                      /* @__PURE__ */ n("span", { className: "menu-name", children: e.name })
-                    ] }),
-                    /* @__PURE__ */ n("div", { className: "async-tree-menu-list-arrow-container", children: a && j(t, e) })
-                  ]
-                }
-              )
-            }
-          );
-        }
-      }
-    ) })
-  ] }) });
+import '../../assets/AsyncTreeMenu.css';/* empty css                         */
+import { r as e, t } from "../../chunks/io.js";
+import { SimpleIconProvider as n } from "./IconProvider.js";
+import { useEffect as r, useRef as i, useState as a } from "react";
+import { Fragment as o, jsx as s, jsxs as c } from "react/jsx-runtime";
+import l from "react-accessible-treeview";
+import u from "classnames";
+import { useNavigate as d } from "react-router-dom";
+//#region src/palmyra/menu/AsyncTreeMenu.tsx
+var f = "palmyra.rui.sidemenu.expanded", p = "palmyra.rui.sidemenu.expanded.selected";
+function m(t) {
+	let u = d(), m = i(null), [g, _] = a({
+		data: [{
+			name: "",
+			id: -1,
+			parent: null,
+			children: [],
+			isBranch: !0
+		}],
+		expandedIds: [],
+		selectedId: []
+	}), v = t.store, y = i([]), b = (e, t, n) => e.map((e) => (e.id === t && !e.loaded && (e.loaded = !0, e.children = n.filter((e) => t == e.parent).map((e) => e.id)), e)).concat(n), x = (e) => e.split(",").map((e) => parseInt(e)), S = (e, t) => e && Array.isArray(e) ? e.map((e) => {
+		let n = e.children || "";
+		return {
+			id: e.id,
+			name: e.name,
+			parent: e.parent ? e.parent : t,
+			children: e.children ? x(e.children) : [],
+			isBranch: n.length > 0,
+			loaded: !0,
+			metadata: {
+				code: e.code,
+				action: e.action,
+				target: e.target
+			}
+		};
+	}) : [];
+	function C(e) {
+		return typeof e == "number" ? e : parseInt(e);
+	}
+	r(() => {
+		v.getRoot().then((e) => {
+			var t = S(e.result, -1);
+			let n = b(g.data, -1, t), r = (localStorage.getItem(f) || "").split(",");
+			y.current = r.map((e) => C(e)).filter((e) => t.some((t) => t.id == e));
+			let i = (localStorage.getItem(p) || "").split(",").map((e) => C(e)).filter((e) => t.some((t) => t.id == e));
+			_({
+				data: n,
+				expandedIds: y.current,
+				selectedId: i
+			});
+		});
+	}, []);
+	let w = () => {
+		localStorage.setItem(f, y.current.join());
+	}, T = (e) => {
+		localStorage.setItem(p, e);
+	}, E = (e) => {
+		if (!e.isBranch && e.metadata?.code) {
+			let t = e.metadata.code;
+			u(t);
+		} else if (e.metadata?.target) {
+			let t = e.metadata.target;
+			u(t);
+		}
+	}, D = (e) => {
+		y.current = y.current.filter((t) => t !== e), (g?.data.filter((t) => t.parent === e)).forEach((e) => D(e.id));
+	}, O = t.iconProvider || n, k = t.icons, A = k?.loading || e;
+	return /* @__PURE__ */ s(o, { children: /* @__PURE__ */ c("div", {
+		className: "sidebar-asyn-menu",
+		children: [/* @__PURE__ */ s("div", {
+			className: "visually-hidden",
+			ref: m,
+			role: "alert",
+			"aria-live": "polite"
+		}), /* @__PURE__ */ s("div", {
+			className: "checkbox",
+			children: g.data.length > 1 && /* @__PURE__ */ s(l, {
+				className: "async-tree-menu-container",
+				data: g.data,
+				"aria-label": "Checkbox tree",
+				onExpand: (e) => {
+					let t = e.isExpanded, n = e.element;
+					t ? n.id !== "" && !y.current.includes(n.id) && y.current.push(n.id) : D(n.id), w();
+				},
+				onSelect: (e) => {
+					let t = e.isSelected, n = e.element;
+					t && !e.isHalfSelected && n.id !== "" && T(n.id);
+				},
+				propagateSelect: !1,
+				togglableSelect: !0,
+				multiSelect: !1,
+				selectedIds: g.selectedId,
+				expandedIds: g.expandedIds,
+				propagateSelectUpwards: !0,
+				nodeRenderer: ({ element: e, isBranch: t, isExpanded: n, isSelected: r, isHalfSelected: i, getNodeProps: a, level: l, handleSelect: u, handleExpand: d }) => {
+					let f = (e, t) => e && t.children.length === 0 ? /* @__PURE__ */ c(o, { children: [/* @__PURE__ */ c("span", {
+						role: "alert",
+						"aria-live": "assertive",
+						className: "visually-hidden",
+						children: ["loading ", t.name]
+					}), /* @__PURE__ */ s(A, {
+						"aria-hidden": !0,
+						className: "loading-icon"
+					})] }) : /* @__PURE__ */ s(h, {
+						isOpen: e,
+						icon: k?.arrow
+					}), p = O.getIcon(e.metadata.code);
+					return /* @__PURE__ */ s("div", {
+						...a({ onClick: d }),
+						style: { marginLeft: 5 * (l - 1) },
+						children: /* @__PURE__ */ c("div", {
+							className: r ? "async-tree-menu-selected-list" : "async-tree-menu-list",
+							onClick: (t) => {
+								r || u(t), E(e);
+							},
+							children: [/* @__PURE__ */ c("div", {
+								className: "async-tree-menu-list-text-container",
+								children: [/* @__PURE__ */ s("div", {
+									className: "menu-icon",
+									children: p && /* @__PURE__ */ s(p, {})
+								}), /* @__PURE__ */ s("span", {
+									className: "menu-name",
+									children: e.name
+								})]
+							}), /* @__PURE__ */ s("div", {
+								className: "async-tree-menu-list-arrow-container",
+								children: t && f(n, e)
+							})]
+						})
+					});
+				}
+			})
+		})]
+	}) });
 }
-const W = (d) => {
-  const { isOpen: m, className: f } = d, g = d.icon || Y, s = "arrow", I = F(
-    s,
-    { [`${s}--closed`]: !m },
-    { [`${s}--open`]: m },
-    f
-  );
-  return /* @__PURE__ */ n(g, { className: I });
+var h = (e) => {
+	let { isOpen: n, className: r } = e, i = e.icon || t, a = "arrow", o = u(a, { [`${a}--closed`]: !n }, { [`${a}--open`]: n }, r);
+	return /* @__PURE__ */ s(i, { className: o });
 };
-export {
-  te as default
-};
+//#endregion
+export { m as default };
