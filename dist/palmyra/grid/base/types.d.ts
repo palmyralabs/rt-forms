@@ -48,6 +48,7 @@ type ColumnDefinition<TData extends RowData = RowData> = Omit<ColumnDef<TData, a
     quickSearch?: boolean;
     cellRenderer?: React.FC;
     columnGroup?: string;
+    pin?: 'left' | 'right';
 };
 type CellGetter = ((props: CellContext<RowData, any>) => any);
 type PartialRecord<K extends keyof any, T> = {

@@ -53,7 +53,7 @@ var p = a(function(a, p) {
 		if (!a.onSave) return;
 		let e = a.onSave(m);
 		e && typeof e.then == "function" ? (S("saving"), e.then(() => S("saved")).catch(() => S("error"))) : S("saved");
-	}, j = a.gutter || "12px", M = !!a.readOnly, N = a.collapsible !== !1, P = a.showGroupCount !== !1, F = m.filter((e) => k(e).length > 0), I = !!a.onSave && a.showSaveButton !== !1 && !M, L = a.title || I, R = a.showSearch !== !1, z = a.showSelectAll !== !1 && !M, B = R || z, V = !!a.isLoading, H = !a.isLoading && !!a.error, U = !a.isLoading && !a.error && m.length === 0, W = m.reduce((e, t) => e.concat(t.permissions || []), []), G = W.filter((e) => e.mask > 0).length, K = W.length > 0 && G === W.length, q = G === 0;
+	}, j = a.gutter || "12px", M = !!a.readOnly, N = a.collapsible === !0, P = a.showGroupCount === !0, F = m.filter((e) => k(e).length > 0), I = !!a.onSave && a.showSaveButton !== !1 && !M, L = a.title || I, R = a.showSearch === !0, z = a.showSelectAll === !0 && !M, B = R || z, V = !!a.isLoading, H = !a.isLoading && !!a.error, U = !a.isLoading && !a.error && m.length === 0, W = m.reduce((e, t) => e.concat(t.permissions || []), []), G = W.filter((e) => e.mask > 0).length, K = W.length > 0 && G === W.length, q = G === 0;
 	return /* @__PURE__ */ f("div", {
 		className: "acl-editor" + (M ? " acl-readonly" : ""),
 		children: [L && /* @__PURE__ */ f("div", {

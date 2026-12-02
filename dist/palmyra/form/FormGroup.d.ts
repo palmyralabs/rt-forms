@@ -10,7 +10,6 @@ interface FormGroupProps {
     headerContent?: any;
     collapsible?: boolean;
     defaultCollapsed?: boolean;
-    borderless?: boolean;
     icons?: FormGroupIcons;
     className?: string;
     style?: CSSProperties;
