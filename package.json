@@ -37,6 +37,7 @@
     "start": "vite",
     "dev": "vite", 
     "build": "vitest run --root test/ && tsc --p ./build.tsconfig.json && vite build",
+    "prepare": "vite build",
     "compile": "tsc --p ./demo.tsconfig.json && tsc --p ./build.tsconfig.json",
     "preview": "vite preview",
     "prepublishOnly": "npm run build",
