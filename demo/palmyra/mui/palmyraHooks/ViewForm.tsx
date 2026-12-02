@@ -24,8 +24,8 @@ const ViewForm = () => {
 
             <PalmyraForm formData={getData()} onValidChange={() => { }}>
                 <FieldGroupContainer columns={1}>
-                    <FormGroup title="Primary Details" description="asdsd" 
-                   borderless titleIcon={<IoMdFastforward />}
+                    <FormGroup title="Primary Details" description="asdsd"
+                   titleIcon={<IoMdFastforward />}
                     >
                         <FieldGroupContainer columns={2}>
                             <MuiTextField attribute="text" label="Text" readOnly />

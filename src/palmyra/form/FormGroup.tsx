@@ -14,7 +14,6 @@ interface FormGroupProps {
     headerContent?: any;
     collapsible?: boolean;
     defaultCollapsed?: boolean;
-    borderless?: boolean;
     icons?: FormGroupIcons;
     className?: string;
     style?: CSSProperties;
@@ -27,7 +26,7 @@ interface FormGroupProps {
 
 const FormGroup: React.FC<FormGroupProps> = ({
     title, titleIcon, description, children, headerContent, collapsible, defaultCollapsed,
-    borderless, icons, className, style, headerClassName, titleClassName, bodyClassName, bodyStyle
+    icons, className, style, headerClassName, titleClassName, bodyClassName, bodyStyle
 }) => {
     const [collapsed, setCollapsed] = useState<boolean>(!!defaultCollapsed);
     const hasHeader = title || titleIcon || description || headerContent || collapsible;
@@ -39,7 +38,6 @@ const FormGroup: React.FC<FormGroupProps> = ({
     return (
         <div
             className={"py-form-group"
-                + (borderless ? " py-form-group-flat" : "")
                 + (className ? " " + className : "")}
             style={style}>
             {hasHeader && (

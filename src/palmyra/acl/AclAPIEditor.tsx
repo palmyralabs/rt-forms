@@ -101,13 +101,13 @@ const AclAPIEditor = forwardRef(function AclAPIEditor(props: AclAPIEditorProps, 
 
     const gutter = props.gutter || "12px";
     const readOnly = !!props.readOnly;
-    const collapsible = props.collapsible !== false;
-    const showGroupCount = props.showGroupCount !== false;
+    const collapsible = props.collapsible === true;
+    const showGroupCount = props.showGroupCount === true;
     const visibleGroups = data.filter((d) => getVisiblePermissions(d).length > 0);
     const showSaveButton = !!props.onSave && props.showSaveButton !== false && !readOnly;
     const showHeader = props.title || showSaveButton;
-    const showSearch = props.showSearch !== false;
-    const showSelectAll = props.showSelectAll !== false && !readOnly;
+    const showSearch = props.showSearch === true;
+    const showSelectAll = props.showSelectAll === true && !readOnly;
     const showToolbar = showSearch || showSelectAll;
     const isLoading = !!props.isLoading;
     const hasError = !props.isLoading && !!props.error;

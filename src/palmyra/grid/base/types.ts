@@ -67,7 +67,8 @@ type ColumnDefinition<TData extends RowData = RowData> =
         sortable?: boolean,
         quickSearch?: boolean,
         cellRenderer?: React.FC,
-        columnGroup?: string
+        columnGroup?: string,
+        pin?: 'left' | 'right'
     }
 
 type CellGetter = ((props: CellContext<RowData, any>) => any);
