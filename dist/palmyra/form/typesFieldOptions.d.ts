@@ -1,7 +1,7 @@
 import { AbstractHandler, DefaultQueryParams, IEndPoint, StoreOptions, strings } from '@palmyralabs/palmyra-wire';
 import { PredicateResponse, validationRule } from '@palmyralabs/ts-predicates';
 import { IPredicate } from '@palmyralabs/ts-utils';
-import { numbers } from './types';
+import { ErrorVariant, numbers } from './types';
 type InputType = string | number | Date;
 interface IMutateOptions {
     required?: boolean;
@@ -58,6 +58,7 @@ interface FieldOptions extends IMutateOptions, IFieldValidation {
     attribute?: string;
     defaultValue?: InputType;
     validator?: (value: any) => PredicateResponse;
+    errorVariant?: ErrorVariant;
 }
 interface FlatLookup {
     displayAttribute: string;

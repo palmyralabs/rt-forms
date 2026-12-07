@@ -61,7 +61,8 @@ var n = (n) => {
 		reset: f,
 		setData: p,
 		registerFieldGroupManager: h,
-		getFieldGroupManager: m
+		getFieldGroupManager: m,
+		errorVariant: n.errorVariant
 	};
 }, r = (e, t) => {
 	Object.keys(e).every((n) => {
