@@ -22,7 +22,8 @@ const PalmyraEditForm = forwardRef(function EditForm(props: IEditFormOptions, re
 
     useImperativeHandle(currentRef, () => getSaveFormHandle(saveData, formRef, refresh))
 
-    return (<PalmyraForm onValidChange={props.onValidChange} ref={formRef} storeFactory={storeFactory} >
+    return (<PalmyraForm onValidChange={props.onValidChange} errorVariant={props.errorVariant}
+        ref={formRef} storeFactory={storeFactory} >
         {props.children}
     </PalmyraForm>
     );

@@ -10,7 +10,13 @@ type FormMode = 'view' | 'new' | 'edit' | 'save';
 type OPredicate = () => boolean;
 type numbers = number | number[];
 
-interface IFormOptions extends IStoreProps<StoreOptions & any> {
+type ErrorVariant = 'text' | 'tooltip';
+
+interface IFormFieldConfig {
+    errorVariant?: ErrorVariant
+}
+
+interface IFormOptions extends IStoreProps<StoreOptions & any>, IFormFieldConfig {
     children?: any,
     formData?: any,
     onValidChange?: Function
@@ -61,7 +67,7 @@ interface IFormFieldError {
     showError?: boolean
 }
 
-interface IFormManager {
+interface IFormManager extends IFormFieldConfig {
     getData: Supplier<any>,
     getPropsData: Supplier<any>,
     reset: () => void,
@@ -107,22 +113,22 @@ interface IFieldGroupManager {
     isValid: OPredicate
 }
 
-interface IEditFormOptions extends IPalmyraEditFormInput {
+interface IEditFormOptions extends IPalmyraEditFormInput, IFormFieldConfig {
     children?: any,
     onValidChange?: Function
 }
 
-interface ISaveFormOptions extends IPalmyraSaveFormInput {
+interface ISaveFormOptions extends IPalmyraSaveFormInput, IFormFieldConfig {
     children?: any,
     onValidChange?: Function
 }
 
-interface INewFormOptions extends IPalmyraNewFormInput {
+interface INewFormOptions extends IPalmyraNewFormInput, IFormFieldConfig {
     children?: any,
     onValidChange?: Function
 }
 
-interface IViewFormOptions extends IPalmyraViewFormInput {
+interface IViewFormOptions extends IPalmyraViewFormInput, IFormFieldConfig {
     children?: any
 }
 
@@ -136,7 +142,7 @@ interface IViewForm extends IForm {
 }
 
 export type {
-    numbers, IFieldConverter, IFieldAccessor,
+    numbers, IFieldConverter, IFieldAccessor, ErrorVariant, IFormFieldConfig,
     FormMode, IForm, IFieldManager, IFieldGroup, IFieldCustomizer, IFieldGroupOptions,
     IFormOptions, IFormFieldError, IFormManager, IFieldGroupManager, IViewForm,
     IEditFormOptions, ISaveForm, ISaveFormOptions, INewFormOptions, IViewFormOptions,

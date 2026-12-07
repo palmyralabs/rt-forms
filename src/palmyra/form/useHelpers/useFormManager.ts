@@ -107,7 +107,8 @@ const useFormManager = (props: IFormOptions): IFormManager => {
 
     return {
         getData, getPropsData, isValid, reset,
-        setData, registerFieldGroupManager, getFieldGroupManager
+        setData, registerFieldGroupManager, getFieldGroupManager,
+        errorVariant: props.errorVariant
     };
 }
 

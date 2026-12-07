@@ -110,7 +110,7 @@ const useFieldManager = (key: string, fieldOptions: FieldOptions, customizer?: I
     const getFieldProps: Supplier<FieldOptions> = () => {
         const { invalidMessage, missingMessage,
             validator, regExp, validRule, validFn,
-            defaultValue,
+            defaultValue, errorVariant,
             ...result } = options;
         return { ...result, ...mutateOptions }
     }

@@ -17,7 +17,7 @@ const PalmyraViewForm = forwardRef(function EditForm(props: IViewFormOptions, re
 
     useImperativeHandle(currentRef, () => getSaveFormHandle({}, formRef, refresh))
 
-    return (<PalmyraForm ref={formRef} storeFactory={storeFactory}>
+    return (<PalmyraForm ref={formRef} storeFactory={storeFactory} errorVariant={props.errorVariant}>
         {props.children}
     </PalmyraForm>
     );
