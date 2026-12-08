@@ -25,6 +25,19 @@ interface IPattern {
     displayPattern?: string,
 }
 
+interface IServerLookup {
+    queryOptions: {
+        endPoint: IEndPoint,
+        queryAttribute?: string,
+        labelAttribute?: string,
+        idAttribute?: string
+    },
+    lookupOptions?: {
+        idAttribute: string;
+        labelAttribute: string;
+    };
+}
+
 interface IConstraints {
     min?: number,
     max?: number
@@ -40,7 +53,7 @@ type FieldType = "string" | "number" | "date" | "radio" | "select" | "iosswitch"
     | "password" | "multiSelect" | "dateRange" | "float" | "numbersOnly" | "integer"
     | "slider" | "sliderRange" | "rating";
 
-interface ColumnFieldOptions extends FieldOptions, IPattern, IConstraints {
+interface ColumnFieldOptions extends FieldOptions, IPattern, IConstraints, Partial<IServerLookup> {
     type: FieldType
 }
 
